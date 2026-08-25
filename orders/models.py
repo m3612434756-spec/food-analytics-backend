@@ -1,6 +1,5 @@
 import uuid
 from django.db import models
-
 from customers.models import Customer
 from tenants.models import Tenant
 
