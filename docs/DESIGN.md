@@ -2,24 +2,21 @@
 
 ## Architecture
 
-Client
-↓
-View
-↓
-Service
-↓
-Repository
-↓
-Database
+View → Service → Repository → Database
 
-## Why Repository?
+### View
 
-Separates database access from business logic.
+Receives HTTP Request and returns Response.
 
-## Why Service Layer?
+### Service
 
-Keeps views thin and improves testability.
+Contains business logic.
 
-## Multi-Tenant
+### Repository
 
-Every Customer and Order belongs to one Tenant using ForeignKey.
+Contains database queries only.
+
+### Database
+
+SQLite for development.
+PostgreSQL ready.

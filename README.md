@@ -1,55 +1,46 @@
 # Food Analytics API
 
-RESTful backend for multi-tenant food order analytics.
+Backend hiring task implemented with Django REST Framework.
 
 ## Tech Stack
 
 - Python 3.14
-- Django 6
+- Django
 - Django REST Framework
-- JWT Authentication
 - SQLite (Development)
-- PostgreSQL (Production)
+- JWT Authentication
 
-## Features
+## Architecture
 
-- Multi-Tenant Architecture
-- JWT Login
-- Customer Management
-- Order Management
-- Analytics Overview
-- Repository Pattern
-- Service Layer
+View → Service → Repository → Database
 
-## Installation
+## Run
 
 ```powershell
 python -m venv .venv
-.venv\Scripts\Activate.ps1
+.\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 python manage.py migrate
 python manage.py runserver
 ```
 
-## API
+## Seed Data
 
-### Login
+```powershell
+python scripts/seed.py
+```
 
-POST /auth/login/
+## Endpoints
 
-### Analytics
+| Method | URL |
+|---|---|
+| GET | /health/ |
+| POST | /auth/login/ |
+| GET | /analytics/overview/ |
+| GET | /analytics/orders/timeseries/ |
 
-GET /analytics/overview/
+## Tests
 
-Requires JWT Bearer Token.
-
-## Project Structure
-
-config/
-analytics/
-customers/
-orders/
-tenants/
-repositories/
-services/
-authentication/
+```powershell
+pytest
+```
